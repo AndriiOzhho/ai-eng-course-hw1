@@ -32,8 +32,13 @@ RESULTS_DIR = REPO_ROOT / "results"
 
 
 def load_prompt(version: str) -> tuple[str, str]:
-    """Prompt text and a short sha256 of it, so an edited prompt file is visible in the log."""
-    text = (PROMPTS_DIR / version / "system.txt").read_text(encoding="utf-8")
+    """Prompt text and a short sha256 of it, so an edited prompt file is visible in the log.
+
+    Line endings are normalised to "\\n" first: git may check the same file out with "\\r\\n"
+    (Windows) or "\\n" (Linux / macOS), and the model and the hash must not depend on that.
+    """
+    raw = (PROMPTS_DIR / version / "system.txt").read_bytes().decode("utf-8")
+    text = raw.replace("\r\n", "\n").replace("\r", "\n")
     return text, hashlib.sha256(text.encode("utf-8")).hexdigest()[:8]
 
 
@@ -121,7 +126,7 @@ def run_experiment(docs: list[Document], client: LLMClient, prompt_version: str,
     print(f"{config.name} | prompt {prompt_version} ({prompt_sha}) | {sampling.name} | {len(docs)} docs")
     counts = {"valid": 0, "repaired": 0, "failed": 0, "error": 0}
     tokens_in = tokens_out = 0
-    with out_path.open("w", encoding="utf-8") as f:
+    with out_path.open("w", encoding="utf-8", newline="\n") as f:  # same bytes on every OS
         for doc in docs:
             res = extract_one(client, system_prompt, doc, sampling)
             record = {

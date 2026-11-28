@@ -1,0 +1,5 @@
+# Text files are checked out with "\n" on every OS, so prompts, texts and results are byte-identical
+# for everyone (the prompt hash in results/ depends on the exact text).
+* text=auto eol=lf
+*.jpg binary
+*.png binary

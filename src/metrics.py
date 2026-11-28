@@ -317,7 +317,7 @@ def write_markdown(rows: list[dict], base: dict, path: Path) -> None:
     for m in rows:
         statuses = ", ".join(f"{k} {v}" for k, v in sorted(m["statuses"].items()))
         lines.append(f"| `{m['run_id']}` | `{m['prompt_sha']}` | {statuses} |")
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")  # same bytes on every OS
 
 
 def report(paths: list[Path] | None = None, save_to: Path | None = RESULTS_DIR / "metrics.md") -> list[dict]:
@@ -390,7 +390,7 @@ def update_report(report_path: Path = REPORT_PATH, metrics_path: Path = RESULTS_
             if report[i].startswith(plain):
                 report[i] = starred + report[i][len(plain):]
 
-    report_path.write_text("\n".join(report) + "\n", encoding="utf-8")
+    report_path.write_text("\n".join(report) + "\n", encoding="utf-8", newline="\n")
     print(f"-> {report_path.name}: {replaced} tables updated from {metrics_path.name}")
 
 
