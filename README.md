@@ -30,8 +30,8 @@ Python-пакети (`pydantic`, `openai`, `python-dotenv`) — у [`requirement
 **Windows (PowerShell):**
 
 ```powershell
-git clone <адреса цього репозиторію>
-cd <папка репозиторію>
+git clone https://github.com/AndriiOzhho/ai-eng-course-hw1.git
+cd ai-eng-course-hw1
 python -m venv .venv                 # необов'язково: окреме середовище
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -42,8 +42,8 @@ ollama pull llama3.2:3b              # локальна модель (Ollama м�
 **Linux / macOS:**
 
 ```bash
-git clone <адреса цього репозиторію>
-cd <папка репозиторію>
+git clone https://github.com/AndriiOzhho/ai-eng-course-hw1.git
+cd ai-eng-course-hw1
 python3 -m venv .venv && source .venv/bin/activate   # необов'язково
 pip install -r requirements.txt
 cp .env.example .env                                 # і вписати OPENROUTER_API_KEY у .env
