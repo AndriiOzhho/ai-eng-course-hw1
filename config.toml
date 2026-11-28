@@ -1,0 +1,33 @@
+# Experiment configuration. `python main.py` runs every model x prompt x sampling listed in [run].
+
+[run]
+models    = ["gpt-4o-mini", "llama3.2-3b"]
+prompts   = ["v1", "v2", "v3"]
+samplings = ["deterministic", "creative"]
+
+[samplings.deterministic]
+temperature = 0.0
+top_p = 1.0
+
+[samplings.creative]
+temperature = 0.7
+top_p = 0.9
+
+# Every model uses the same OpenAI-compatible client (src/llm.py); only these settings differ.
+# Optional keys and defaults: max_tokens = 600, timeout_s = 60, max_retries = 2,
+# api_key_env (none for local models), price_in_per_1m / price_out_per_1m = 0, extra_body.
+
+[models.gpt-4o-mini]
+model = "openai/gpt-4o-mini"
+base_url = "https://openrouter.ai/api/v1"
+api_key_env = "OPENROUTER_API_KEY"
+price_in_per_1m = 0.15      # USD per 1M tokens: OpenAI list price, checked 2026-11-28 (OpenRouter passes it through)
+price_out_per_1m = 0.60
+# OpenRouter: route only to providers that support every parameter we send (structured output).
+extra_body = { provider = { require_parameters = true } }
+
+[models."llama3.2-3b"]
+model = "llama3.2:3b"
+base_url = "http://localhost:11434/v1"   # Ollama, OpenAI-compatible endpoint
+max_tokens = 400            # small model: a low cap stops repetition loops early
+timeout_s = 120             # local hardware can be slow, especially on the first request
